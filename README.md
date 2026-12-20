@@ -16,6 +16,8 @@ python3 vectors.py
 - Claims, `resolve_claim` and `HASCLAIM` from EIP-8141.
 - Gas, warm sets and EIP-7928 reads for every path, including out-of-gas halts.
 
+PR #12975 (key layout) and PR #12932 (40-byte leanSPHINCS key and message) are both still open. The tests and vectors follow #12932. On master, leanSPHINCS is still a 36-byte key with a 32-byte message.
+
 ## What is not
 
 - RLP and the real signature hash. A test supplies `sig_hash_40`.
@@ -43,6 +45,8 @@ python3 vectors.py
 | Claim pointer, keyed, key > 43 bytes | 12,200 | 3,300 |
 
 When the named account is `tx.sender`, its `VERIFY` frame has already read the account and its key slots, so the warm column applies.
+
+These numbers follow EIP-8151 as it is on master. The Eisblume decision log says `ecRecover` will cost "2,800 incl. the 200 code check" and need a warm address. That change isn't in any PR yet; if it lands, this table changes with it.
 
 ## License
 
